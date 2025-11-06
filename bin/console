@@ -1,0 +1,14 @@
+#!/usr/bin/env php
+<?php
+use App\Kernel;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
+use Symfony\Component\Console\Helper\QuestionHelper;
+
+require __DIR__.'/../vendor/autoload.php';
+
+$env = getenv('APP_ENV') ? getenv('APP_ENV') : 'dev';
+$debug = getenv('APP_DEBUG') ? (bool)getenv('APP_DEBUG') : ('dev' === $env);
+
+$kernel = new Kernel($env, $debug);
+$application = new Application($kernel);
+$application->run();

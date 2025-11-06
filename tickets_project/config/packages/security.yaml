@@ -1,0 +1,30 @@
+security:
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        db_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            anonymous: lazy
+            provider: db_provider
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+            logout:
+                path: app_logout
+                target: homepage
+
+    access_control:
+        - { path: ^/admin, roles: ROLE_STAFF }
+        - { path: ^/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }

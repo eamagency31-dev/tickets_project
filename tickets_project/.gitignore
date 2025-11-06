@@ -1,0 +1,13 @@
+/var/
+/vendor/
+/.env.local
+/.env.*.local
+/.idea/
+/.vscode/
+/.phpunit.result.cache
+/node_modules/
+/public/bundles/
+/var/*
+!/var/.gitkeep
+Thumbs.db
+.DS_Store

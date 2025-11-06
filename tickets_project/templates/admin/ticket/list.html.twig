@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Liste des tickets</h1>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>#</th><th>Auteur</th><th>Categorie</th><th>Statut</th><th>Ouvert</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td>{{ ticket.id }}</td>
+                    <td>{{ ticket.authorEmail }}</td>
+                    <td>{{ ticket.category.name }}</td>
+                    <td>{{ ticket.status.name }}</td>
+                    <td>{{ ticket.openedAt ? ticket.openedAt|date('Y-m-d H:i') : '' }}</td>
+                    <td>
+                        <a class="btn btn-sm btn-primary" href="{{ path('admin_ticket_show', {id: ticket.id}) }}">Voir</a>
+                        <a class="btn btn-sm btn-secondary" href="{{ path('admin_ticket_edit', {id: ticket.id}) }}">Modifier</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6">Aucun ticket.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

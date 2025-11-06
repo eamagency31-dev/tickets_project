@@ -1,0 +1,26 @@
+{
+  "name": "agence/tickets_project",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "symfony/framework-bundle": "^6.3",
+    "symfony/orm-pack": "*",
+    "symfony/maker-bundle": "^1.50",
+    "doctrine/doctrine-fixtures-bundle": "^3.4",
+    "twig/twig": "^3.0",
+    "symfony/security-bundle": "^6.3",
+    "symfony/form": "^6.3",
+    "symfony/validator": "^6.3",
+    "symfony/runtime": "^7.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "symfony/runtime": true
+    }
+  }
+}
